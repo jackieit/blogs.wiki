@@ -41,7 +41,34 @@ semanage port -a -t ssh_port_t -p tcp 5122
 下载并安装nginx
 # yum install nginx
 
+Nginx 开启Gzip
+```
+gzip on;
+gzip_disable "msie6";
 
+gzip_vary on;
+gzip_proxied any;
+gzip_comp_level 6;
+gzip_buffers 16 8k;
+gzip_http_version 1.1;
+gzip_min_length 256;
+gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript application/vnd.ms-fontobject application/x-font-ttf font/opentype image/svg+xml image/x-icon;
+```
+HTTP 自动跳转HTTPS
+```
+server{
+   server_name  www.pin361.com pin361.com  www.wfhao.com;
+   return 301 https://www.pin361.com$request_uri;
+}
+server{
+
+    listen  443 ssl;
+    server_name  pin361.com;
+    return 301 https://www.pin361.com$request_uri;
+    ssl_certificate      /etc/nginx/cert/xxx.crt;
+    ssl_certificate_key  /etc/nginx/cert/xxx.key;
+}
+```
 启动nginx服务
 systemctl start nginx
 ```
