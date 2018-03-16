@@ -40,8 +40,9 @@ semanage port -a -t ssh_port_t -p tcp 5122
 
 下载并安装nginx
 # yum install nginx
-
+```
 Nginx 开启Gzip
+
 ```
 gzip on;
 gzip_disable "msie6";
@@ -53,8 +54,11 @@ gzip_buffers 16 8k;
 gzip_http_version 1.1;
 gzip_min_length 256;
 gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript application/vnd.ms-fontobject application/x-font-ttf font/opentype image/svg+xml image/x-icon;
+
 ```
+
 HTTP 自动跳转HTTPS
+
 ```
 server{
    server_name  www.pin361.com pin361.com  www.wfhao.com;
@@ -69,6 +73,7 @@ server{
     ssl_certificate_key  /etc/nginx/cert/xxx.key;
 }
 ```
+```
 启动nginx服务
 systemctl start nginx
 ```
@@ -76,15 +81,15 @@ systemctl start nginx
 ```
 yum install -y mariadb-server.x86_64
 ```
+
 ### 安装PHP
+
 ```
 yum -y install epel-release
 wget http://rpms.famillecollet.com/enterprise/remi-release-7.rpm 
 rpm -Uvh remi-release-7*.rpm
 yum -y install php72-php php72-php-cli php72-php-common php72-php-fpm php72-php-intl php72-php-json php72-php-mbstring php72-php-opcache php72-php-pdo php72-php-pecl-imagick php72-php-pecl-mcrypt  php72-php-pecl-mysql php72-php-xml
-#这个源默认无php命令
 ln -s /usr/bin/php72 /usr/bin/php
-#php-fpm 名字与 php72w 不同
 systemctl enable php72-php-fpm
 
 ```
